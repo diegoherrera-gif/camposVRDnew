@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente VRD - Población</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+    <!-- Fuente moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">VRD-APP</div>
+        <div id="voice-status" onclick="app.toggleVoice()">
+            <i class="fas fa-microphone-slash"></i> <span>Activar Voz</span>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <div id="section-login" class="glass-card">
+        <h2>Bienvenido</h2>
+        <p>Por favor ingrese su número de documento para comenzar.</p>
+
+        <div class="input-group">
+            <input type="number" id="doc-input" placeholder="Ej: 12345678">
+        </div>
+
+        <button class="btn-start" onclick="app.startSession()">Continuar <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Survey Section -->
+    <div id="section-survey" class="glass-card" style="display:none;">
+        <h2 id="section-title">Cargando...</h2>
+        <div id="questions-container">
+            <!-- Questions injected via JS -->
+        </div>
+    </div>
+
+    <!-- Navigation (Floating) -->
+    <div class="nav-actions" id="nav-actions" style="display:none;">
+        <button class="btn-nav btn-prev" onclick="app.prevSection()">Atrás</button>
+        <button class="btn-nav btn-next" onclick="app.nextSection()">Siguiente <i
+                class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Results Section -->
+    <div id="section-results" class="glass-card" style="display:none; text-align:center;">
+        <div style="font-size: 3rem;">🎉</div>
+        <h2>Resultados Generados</h2>
+        <p>Hemos calculado las mejores rutas para ti:</p>
+
+        <div style="text-align:left; margin-top:20px; background:#f8fafc; padding:20px; border-radius:12px;">
+            <p><strong>🧠 Ruta Psicosocial:</strong> <span id="res-psico">...</span><br><small id="just-psico"
+                    style="color:gray; font-style:italic; display:block; margin-left:20px"></small></p>
+            <p><strong>🛠️ Ruta Técnica:</strong> <span id="res-tec">...</span><br><small id="just-tec"
+                    style="color:gray; font-style:italic; display:block; margin-left:20px"></small></p>
+            <p><strong>💬 Ruta Blanda:</strong> <span id="res-bland">...</span><br><small id="just-bland"
+                    style="color:gray; font-style:italic; display:block; margin-left:20px"></small></p>
+            <p><strong>🚧 Ruta Barreras:</strong> <span id="res-bar">...</span><br><small id="just-bar"
+                    style="color:gray; font-style:italic; display:block; margin-left:20px"></small></p>
+        </div>
+
+        <a href="/download-data" class="btn-download" target="_blank">
+            <i class="fas fa-file-csv"></i> Descargar Reporte Completo
+        </a>
+        <br><br>
+        <button class="btn-nav btn-prev" onclick="location.reload()">Nuevo Usuario</button>
+    </div>
+
+    <script src="static/js/app.js?v=voice_update_4"></script>
+</body>
+
+</html>

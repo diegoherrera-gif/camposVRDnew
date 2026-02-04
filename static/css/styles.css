@@ -1,0 +1,402 @@
+/* === GLOBAL LAYOUT === */
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #64748b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* === HEADER & VOICE STATUS === */
+header {
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 5%;
+    box-sizing: border-box;
+    align-items: center;
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+#voice-status {
+    font-size: 1.1rem;
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: #f1f5f9;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    cursor: pointer;
+    font-weight: 600;
+    border: 2px solid transparent;
+}
+
+#voice-status.listening {
+    background: #fff1f2;
+    color: #e11d48;
+    border-color: #fda4af;
+    animation: bigPulse 1.5s infinite;
+    transform: scale(1.02);
+}
+
+@keyframes bigPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(225, 29, 72, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
+    }
+}
+
+/* === MAIN CARD CONTAINER === */
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    width: 90%;
+    max-width: 700px;
+    margin: 20px auto 80px auto;
+    /* Reduced margins */
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* === LOGIN SCREEN === */
+#section-login {
+    text-align: center;
+}
+
+#section-login h2 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+#section-login p {
+    color: var(--secondary);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    text-align: center;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+}
+
+.btn-start {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-start:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* === SURVEY QUESTIONS === */
+#section-title {
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--primary);
+    margin-bottom: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.question-block {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-left: none;
+    transition: all 0.4s ease;
+    opacity: 0.5;
+    transform: scale(0.97);
+    border: 1px solid #f1f5f9;
+}
+
+.question-block.active-focus {
+    opacity: 1;
+    transform: scale(1.02);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.15);
+    border: 2px solid var(--primary);
+    background: #ffffff;
+    z-index: 10;
+}
+
+.question-block h3 {
+    font-size: 1.25rem;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+/* === NUMBERED OPTIONS LIST === */
+.numbered-options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.option-card {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-card:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.option-card.selected {
+    border-color: var(--primary);
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+.option-number-badge {
+    background: var(--text-main);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+
+.option-card.selected .option-number-badge {
+    background: var(--primary);
+}
+
+.option-text {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* === GAME BUTTONS (YES/NO) === */
+.game-btn-group {
+    display: flex;
+    gap: 12px;
+}
+
+.game-btn {
+    flex: 1;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid #e2e8f0;
+    background: white;
+    color: #64748b;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.game-btn.btn-yes.active {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.game-btn.btn-no.active {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* === RANGE SLIDERS === */
+.range-wrapper {
+    padding: 5px;
+}
+
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    margin: 15px 0;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 10px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+    border-radius: 10px;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #94a3b8;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.value-bubble {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: var(--text-main);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* === NAVIGATION (COMPACT) === */
+.nav-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 10px 20px;
+    /* Reduced Padding */
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    z-index: 90;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-nav {
+    padding: 8px 18px;
+    /* Compact padding */
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+    /* Smaller font */
+    transition: background 0.2s;
+}
+
+.btn-prev {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.btn-prev:hover {
+    background: #e2e8f0;
+}
+
+.btn-next {
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-next:hover {
+    background: var(--primary-hover);
+}
+
+/* === DOWNLOAD BTN === */
+.btn-download {
+    display: inline-block;
+    background: #10b981;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 20px;
+    font-weight: bold;
+}

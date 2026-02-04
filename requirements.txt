@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+requests
+gspread
+oauth2client
+python-dotenv
+openai
+psycopg2-binary
+jinja2
+python-multipart
