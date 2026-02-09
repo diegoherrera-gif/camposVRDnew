@@ -5,6 +5,7 @@ const app = {
     docNumber: null,
     synth: window.speechSynthesis,
     voiceEnabled: true,
+    micEnabled: true, // NEW: Controls only the microphone
     recognition: null,
     isListening: false,
     activeQuestionId: null,
@@ -86,24 +87,32 @@ const app = {
         else window.speechSynthesis.onvoiceschanged = setBestVoice;
     },
 
-    toggleVoice: () => {
-        app.voiceEnabled = !app.voiceEnabled;
-        if (app.voiceEnabled) app.speak("Voz activada.");
-        else {
-            app.synth.cancel();
-            if (app.currentAudio) { app.currentAudio.pause(); app.currentAudio = null; }
+    toggleMic: () => {
+        app.micEnabled = !app.micEnabled;
+        const statusDiv = document.getElementById('voice-status');
+
+        if (app.micEnabled) {
+            statusDiv.innerHTML = `<i class="fas fa-microphone"></i> Activando...`;
+            if (!app.synth.speaking) app.listen();
+        } else {
+            statusDiv.innerHTML = `<i class="fas fa-microphone-slash"></i> Micrófono Desactivado`;
+            statusDiv.classList.remove('listening');
             app.isListening = false;
             if (app.recognition) app.recognition.stop();
         }
     },
 
     listen: () => {
-        if (!app.voiceEnabled || !app.recognition) return;
+        if (!app.voiceEnabled || !app.recognition || !app.micEnabled) {
+            if (!app.micEnabled) {
+                document.getElementById('voice-status').innerHTML = `<i class="fas fa-microphone-slash"></i> Micrófono Desactivado`;
+            }
+            return;
+        }
         if (app.isListening || app.isProcessingAnswer) return;
 
         try {
             app.isListening = true;
-            app.recognition.start();
             app.recognition.start();
             document.getElementById('voice-status').classList.add('listening');
             document.getElementById('voice-status').innerHTML = `<i class="fas fa-microphone"></i> Escuchando...`;
@@ -113,67 +122,102 @@ const app = {
     checkKeywords: (text) => {
         if (app.isProcessingAnswer) return;
 
+        // 1. Identify Context (Active Question Type)
+        const qId = app.activeQuestionId;
+        let qType = 'bool'; // default
+        let block = null;
+
+        if (qId) {
+            block = document.getElementById(`block-${qId}`);
+            if (block) {
+                if (block.innerHTML.includes('numbered-options-grid')) qType = 'dropdown';
+                else if (block.innerHTML.includes('range')) qType = 'range';
+            }
+        }
+
         // Normalize text
         const cleanText = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-        // BOOLEAN
-        if (cleanText.includes("si") || cleanText.includes("claro") || cleanText.includes("por supuesto") || cleanText.includes("correcto")) {
-            app.commitVoiceAnswer(true); return;
-        }
-        if (text.includes("no") || text.includes("nunca") || text.includes("jamás")) {
-            app.commitVoiceAnswer(false); return;
-        }
-
-        // AGGRESSIVE NUMBER MATCHING
+        // 2. Number Parsing (Universal Helper)
         const mapping = {
-            "uno": 1, "un": 1, "primero": 1, "1": 1,
-            "dos": 2, "segundo": 2, "2": 2,
-            "tres": 3, "tercero": 3, "3": 3,
-            "cuatro": 4, "cuarto": 4, "4": 4,
-            "cinco": 5, "quinto": 5, "5": 5,
-            "seis": 6, "sexto": 6, "6": 6,
+            "uno": 1, "un": 1, "primero": 1, "1": 1, "una": 1, "primera": 1, "opcion 1": 1, "numero 1": 1,
+            "dos": 2, "segundo": 2, "2": 2, "segunda": 2,
+            "tres": 3, "tercero": 3, "3": 3, "tercera": 3,
+            "cuatro": 4, "cuarto": 4, "4": 4, "cuarta": 4,
+            "cinco": 5, "quinto": 5, "5": 5, "quinta": 5,
+            "seis": 6, "sexto": 6, "6": 6, "sexta": 6,
             "siete": 7, "7": 7, "ocho": 8, "8": 8, "nueve": 9, "9": 9, "diez": 10, "cero": 0
         };
 
         let num = parseInt(text);
         if (isNaN(num)) {
-            for (let k in mapping) {
-                if (text.includes(k)) {
-                    // Avoiding false positives like "ninguno" for "uno"
-                    if (k === 'uno' && text.includes('ninguno')) continue;
-                    num = mapping[k];
-                    break;
+            if (text === 'uno' || text === 'un' || text.endsWith(' uno') || text.startsWith('uno ')) {
+                num = 1;
+            } else {
+                for (let k in mapping) {
+                    const regex = new RegExp(`\\b${k}\\b`, 'i');
+                    if (regex.test(text) || text === k) {
+                        num = mapping[k];
+                        break;
+                    }
                 }
             }
         }
 
 
-        // CHECK DROPDOWN TEXT MATCH (New Feature)
-        const qId = app.activeQuestionId;
-        if (qId) {
-            const block = document.getElementById(`block-${qId}`);
-            if (block && block.innerHTML.includes('numbered-options-grid')) {
-                const options = Array.from(block.querySelectorAll('.option-text'));
+        // VISUAL DEBUG: Help user know what was heard
+        const statusDiv = document.getElementById('voice-status');
+        if (statusDiv) {
+            statusDiv.innerHTML = `<i class='fas fa-ear-listen'></i> Escuché: "${cleanText}"...`;
+            statusDiv.classList.add('listening');
+        }
 
-                // 1. Try exact number match first
-                if (!isNaN(num)) {
-                    app.commitVoiceOption(qId, num);
-                    return;
-                }
+        // 3. LOGIC BY TYPE
 
-                // 2. Try text match
-                const matchIdx = options.findIndex(optSpan => {
-                    const optText = optSpan.innerText.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-                    return cleanText.includes(optText) || optText.includes(cleanText); // bidirectional fuzzy
-                });
-
-                if (matchIdx !== -1) {
-                    app.commitVoiceOption(qId, matchIdx + 1);
-                    return;
-                }
-            } else if (block && block.innerHTML.includes('range')) {
-                if (num >= 1 && num <= 6) app.commitVoiceAnswer(num, 'slider');
+        // --- CASE A: SLIDER / RANGE (Strictly Numbers 1-6) ---
+        if (qType === 'range') {
+            if (!isNaN(num) && num >= 1 && num <= 6) {
+                app.commitVoiceAnswer(num, 'slider');
+            } else {
+                console.log(`Ignored '${cleanText}' in Range Question`);
+                // Optionally feedback
             }
+            return;
+        }
+
+        // --- CASE B: DROPDOWN (Numbers OR Text Match) ---
+        if (qType === 'dropdown') {
+            const options = Array.from(block.querySelectorAll('.option-text'));
+
+            // B1. Number Match
+            if (!isNaN(num)) {
+                app.commitVoiceOption(qId, num);
+                return;
+            }
+
+            // B2. Text Match (Fuzzy)
+            const matchIdx = options.findIndex(optSpan => {
+                const optText = optSpan.innerText.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                return cleanText.includes(optText) || optText.includes(cleanText);
+            });
+
+            if (matchIdx !== -1) {
+                app.commitVoiceOption(qId, matchIdx + 1);
+            }
+            return;
+        }
+
+        // --- CASE C: BOOLEAN (Default) ---
+        // Accepts "Si"/"No" and "Uno" (as True? or ignore?)
+        // Usually Boolean questions don't show "Uno" instructions, but users might say it.
+        // Let's stick to strict Si/No for now.
+
+        if (cleanText.includes("si") || cleanText.includes("claro") || cleanText.includes("por supuesto") || cleanText.includes("correcto")) {
+            app.commitVoiceAnswer(true); return;
+        }
+
+        if (/\bno\b/.test(cleanText) || cleanText === 'no' || cleanText.includes("nunca") || cleanText.includes("jamás")) {
+            app.commitVoiceAnswer(false); return;
         }
     },
 
@@ -382,14 +426,74 @@ const app = {
     startSession: async () => {
         if (!app.surveyData) { try { await app.init(); } catch (e) { return; } }
         const doc = document.getElementById('doc-input').value;
-        if (doc) {
+        if (!doc) { alert("Ingrese su número de documento."); return; }
+
+        // Loading state
+        const btn = document.querySelector('.btn-start');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Buscando...';
+        btn.disabled = true;
+
+        try {
+            const response = await fetch('/init-session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ numero_documento: doc })
+            });
+
+            if (!response.ok) throw new Error("Usuario no encontrado en la base de datos ni en Zoho.");
+
+            const data = await response.json();
+
+            // Populate Profile Card - 24 Fields
+            document.getElementById('p-tipo').innerText = data.tipo_documento || "-";
+            document.getElementById('p-doc').innerText = data.numero_documento || doc;
+            document.getElementById('p-nombres').innerText = data.nombres || "-";
+            document.getElementById('p-apell1').innerText = data.primer_apellido || "-";
+            document.getElementById('p-apell2').innerText = data.segundo_apellido || "-";
+            document.getElementById('p-nac').innerText = data.fecha_nacimiento || "-";
+            document.getElementById('p-sexo').innerText = data.sexo || "-";
+            document.getElementById('p-edad').innerText = data.edad || "-";
+            document.getElementById('p-rango').innerText = data.rango_edad || "-";
+            document.getElementById('p-email').innerText = data.email || "-";
+            document.getElementById('p-tel').innerText = data.telefono || "-";
+            document.getElementById('p-dir').innerText = data.direccion || "-";
+
+            document.getElementById('p-ciudad').innerText = data.ciudad || "-";
+            document.getElementById('p-ciudad').innerText = data.ciudad || "-";
+            document.getElementById('p-localidad').innerText = data.localidad || "-";
+            document.getElementById('p-depto').innerText = data.departamento || "-";
+            document.getElementById('p-depto').innerText = data.departamento || "-";
+            document.getElementById('p-etnia').innerText = data.etnia || "-";
+            document.getElementById('p-sisben').innerText = data.sisben || "-";
+            document.getElementById('p-sisben-g').innerText = data.sisben_grupo_a || "-"; // Just showing group A for now as primary
+            document.getElementById('p-jefe').innerText = data.jefe_hogar || "-";
+            document.getElementById('p-discap').innerText = data.discapacidad || "-";
+            document.getElementById('p-lgbti').innerText = data.lgbti || "-";
+            document.getElementById('p-trata').innerText = data.victima_trata || "-";
+            document.getElementById('p-violencia').innerText = data.victima_violencia || "-";
+            document.getElementById('p-exp').innerText = data.fecha_expedicion || "-";
+
+            // Show Profile Section, Hide Login
             app.docNumber = doc;
             document.getElementById('section-login').style.display = 'none';
-            document.getElementById('section-survey').style.display = 'block';
-            document.getElementById('nav-actions').style.display = 'flex';
-            if (app.synth.ctx && app.synth.ctx.state === 'suspended') app.synth.ctx.resume();
-            setTimeout(() => { if (app.surveyData) app.renderSection(0); }, 100);
-        } else { alert("Ingrese su número de documento."); }
+            document.getElementById('section-profile').style.display = 'block';
+
+            app.speak(`Hola ${data.nombres}, por favor confirma tus datos.`);
+
+        } catch (e) {
+            alert(e.message);
+            btn.innerHTML = 'Continuar <i class="fas fa-arrow-right"></i>';
+            btn.disabled = false;
+        }
+    },
+
+    confirmProfile: () => {
+        document.getElementById('section-profile').style.display = 'none';
+        document.getElementById('section-survey').style.display = 'block';
+        document.getElementById('nav-actions').style.display = 'flex';
+
+        if (app.synth.ctx && app.synth.ctx.state === 'suspended') app.synth.ctx.resume();
+        setTimeout(() => { if (app.surveyData) app.renderSection(0); }, 100);
     },
 
     renderSection: (index) => {

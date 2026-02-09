@@ -1,162 +1,11 @@
 [
     {
-        "id": "b",
-        "titulo": "Caracterización Poblacional",
-        "preguntas": [
-            {
-                "id": "b_etnia",
-                "pregunta": "De acuerdo con su cultura, pueblo o rasgos físicos es o se reconoce como:",
-                "tipo": "dropdown",
-                "opciones": [
-                    "Indígena",
-                    "Afrodescendiente, Negro, Raizal o Palenquero",
-                    "Gitano o Rrom",
-                    "Ninguno"
-                ]
-            },
-            {
-                "id": "b_jefe_hogar",
-                "pregunta": "¿Es usted Jefe/a o cabeza de hogar?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_campesino",
-                "pregunta": "¿Se identifica como Campesino?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_reciclador",
-                "pregunta": "¿Es reciclador/a de oficio en reconversión laboral?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_vendedor",
-                "pregunta": "¿Es vendedor informal?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_discapacidad",
-                "pregunta": "¿Tiene alguna discapacidad?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_lgbti",
-                "pregunta": "¿Pertenece a la población LGBTI?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_identidad_genero",
-                "pregunta": "Se reconoce en su identidad de género como:",
-                "tipo": "dropdown",
-                "condicion_visible": "b_lgbti === true",
-                "opciones": [
-                    "Femenina",
-                    "Masculina",
-                    "Transfemenina",
-                    "Transmasculina",
-                    "No binaria",
-                    "Otra"
-                ]
-            },
-            {
-                "id": "b_migrante",
-                "pregunta": "¿Es migrante?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_pais_origen",
-                "pregunta": "¿De qué país migró?",
-                "tipo": "dropdown",
-                "condicion_visible": "b_migrante === true",
-                "opciones": [
-                    "Venezuela",
-                    "Ecuador",
-                    "Perú",
-                    "Haití",
-                    "Otro"
-                ]
-            },
-            {
-                "id": "b_sisben",
-                "pregunta": "¿Tiene Sisbén?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_grupo_sisben",
-                "pregunta": "¿Cuál es su grupo Sisbén?",
-                "tipo": "dropdown",
-                "condicion_visible": "b_sisben === true",
-                "opciones": [
-                    "A1 a A5",
-                    "B1 a B7",
-                    "C1 a C9",
-                    "C10 en adelante"
-                ]
-            },
-            {
-                "id": "b_cuidador",
-                "pregunta": "Personas que realizan trabajo no remunerado de cuidado (niños, mayores, enfermos)",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_pospenado",
-                "pregunta": "¿Es población Pospenada o posegresada?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_reincorporacion",
-                "pregunta": "¿Es persona en proceso de reincorporación o desmovilizada?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_victima",
-                "pregunta": "¿Es víctima del conflicto armado?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_trata",
-                "pregunta": "¿Es víctima de trata de personas?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_violencia_genero",
-                "pregunta": "¿Es víctima de violencia de género?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_icbf",
-                "pregunta": "Persona joven de 18 años que está o estuvo en protección del ICBF",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_calle",
-                "pregunta": "¿Es habitante de calle?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_veterano",
-                "pregunta": "¿Es veterano de la fuerza pública?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_sexual_pago",
-                "pregunta": "¿Realiza actividades sexuales pagas?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "b_nini",
-                "pregunta": "¿Es joven NINI (Ni estudia ni trabaja)?",
-                "tipo": "boolean"
-            }
-        ]
-    },
-    {
         "id": "c",
         "titulo": "Perfil Cualificativo",
         "preguntas": [
             {
                 "id": "c_nivel_educativo",
-                "pregunta": "¿Cuál es el máximo nivel educativo alcanzado?",
+                "pregunta": "¿Cuál es el máximo nivel educativo alcanzado por usted?",
                 "tipo": "dropdown",
                 "opciones": [
                     "Preescolar",
@@ -182,7 +31,7 @@
             },
             {
                 "id": "c_trabajo_equipo",
-                "pregunta": "Reconozco las ventajas de trabajar en grupo y cumplo objetivos en equipo.",
+                "pregunta": "Reconozco las ventajas de trabajar en grupo y soy capaz de cumplir objetivos cuando trabajo en equipo.",
                 "tipo": "heatmap_scale_1_to_6",
                 "labels": [
                     "Prefiero solo",
@@ -191,7 +40,7 @@
             },
             {
                 "id": "c_adaptabilidad",
-                "pregunta": "Me siento cómodo ante cambios de roles o entornos laborales.",
+                "pregunta": "Me siento cómodo/a ante cambios de roles, tareas o entornos laborales y estoy dispuesto/a a asumir nuevas experiencias.",
                 "tipo": "heatmap_scale_1_to_6",
                 "labels": [
                     "Me cuesta el cambio",
@@ -200,7 +49,7 @@
             },
             {
                 "id": "c_toma_decisiones",
-                "pregunta": "Analizo situaciones y elijo la mejor opción para alcanzar objetivos.",
+                "pregunta": "Analizo situaciones y elijo la mejor opción o acción para alcanzar los objetivos.",
                 "tipo": "heatmap_scale_1_to_6",
                 "labels": [
                     "Evito decidir",
@@ -209,7 +58,7 @@
             },
             {
                 "id": "c_solucion_problemas",
-                "pregunta": "Identifico y propongo soluciones a desafíos laborales.",
+                "pregunta": "Identifico, analizo y propongo soluciones a los desafíos laborales que se presentan.",
                 "tipo": "heatmap_scale_1_to_6",
                 "labels": [
                     "Me bloqueo",
@@ -218,7 +67,7 @@
             },
             {
                 "id": "c_competencia_digital",
-                "pregunta": "Puedo usar computador/celular para tareas básicas sin ayuda constante.",
+                "pregunta": "Puedo usar por mi cuenta un computador o celular para buscar información, enviar mensajes, conectarme a internet y realizar tareas básicas sin necesitar ayuda constante.",
                 "tipo": "heatmap_scale_1_to_6",
                 "labels": [
                     "No puedo solo",
@@ -227,7 +76,7 @@
             },
             {
                 "id": "c_interes_formacion",
-                "pregunta": "¿Tiene interés en fortalecer su perfil laboral por medio de formación?",
+                "pregunta": "¿Tiene interés en fortalecer su perfil laboral por medio de formación para el trabajo?",
                 "tipo": "boolean"
             }
         ]
@@ -249,7 +98,7 @@
             },
             {
                 "id": "d_tiempo_desempleado",
-                "pregunta": "Durante el último año, ¿cuánto tiempo ha estado desempleado?",
+                "pregunta": "Durante el último año, ¿ha estado desempleado?",
                 "tipo": "dropdown",
                 "condicion_visible": "d_primer_empleo === false",
                 "opciones": [
@@ -262,7 +111,7 @@
             },
             {
                 "id": "d_rotacion_alta",
-                "pregunta": "¿Ha cambiado de trabajo más de 2 veces en el último año?",
+                "pregunta": "¿Durante el ultimo año, ha cambiado de trabajo en más de dos ocasiones (con una duración promedio de 3 a 4 meses)?",
                 "tipo": "boolean",
                 "condicion_visible": "d_primer_empleo === false"
             }
@@ -274,12 +123,7 @@
         "preguntas": [
             {
                 "id": "e_soportes",
-                "pregunta": "¿Cuenta con soportes/certificados de trabajos anteriores?",
-                "tipo": "boolean"
-            },
-            {
-                "id": "e_estatus_migratorio",
-                "pregunta": "¿Dispone de estatus migratorio regularizado (permiso de trabajo)?",
+                "pregunta": "¿Cuenta con soportes o certificados que acrediten su experiencia en trabajos anteriores?",
                 "tipo": "boolean"
             }
         ]
@@ -290,37 +134,47 @@
         "preguntas": [
             {
                 "id": "f_uso_redes",
-                "pregunta": "¿Usa redes sociales (WhatsApp, Facebook, LinkedIn) para buscar empleo?",
+                "pregunta": "Uso de redes sociales (WhatsApp, Facebook, LinkedIn, etc.)",
                 "tipo": "boolean"
             },
             {
                 "id": "f_plataformas",
-                "pregunta": "¿Usa plataformas (Elempleo, Computrabajo, Indeed)?",
+                "pregunta": "Plataformas de búsqueda de empleo (Elempleo, Computrabajo, Indeed, etc.)",
+                "tipo": "boolean"
+            },
+            {
+                "id": "f_paginas_web",
+                "pregunta": "Consulta directa en páginas web de empresas o instituciones",
+                "tipo": "boolean"
+            },
+            {
+                "id": "f_ferias",
+                "pregunta": "Asistencia a ferias de empleo o eventos de intermediación laboral",
                 "tipo": "boolean"
             },
             {
                 "id": "f_agencias",
-                "pregunta": "¿Se postula a través de Agencias Públicas (SENA, Cajas)?",
+                "pregunta": "Postulación a través de agencias públicas de empleo (ADE, SENA, Cajas, etc.)",
                 "tipo": "boolean"
             },
             {
                 "id": "f_presencial",
-                "pregunta": "¿Busca empleo presencialmente (entrega hojas de vida física)?",
+                "pregunta": "Búsqueda presencial en empresas o entrega de hojas de vida directamente",
                 "tipo": "boolean"
             },
             {
                 "id": "f_claridad_perfil",
-                "pregunta": "Antes de una entrevista, ¿tiene claros sus intereses y aspiración salarial?",
+                "pregunta": "Antes de asistir a una entrevista, ¿Tiene claro sus intereses laborales, disponibilidad horaria y aspiración salarial?",
                 "tipo": "boolean"
             },
             {
                 "id": "f_adapta_hoja",
-                "pregunta": "¿Adapta su hoja de vida según el cargo?",
+                "pregunta": "¿Adapta su hoja de vida de acuerdo con el perfil del cargo al que se postula?",
                 "tipo": "boolean"
             },
             {
                 "id": "f_enfoque_laboral",
-                "pregunta": "¿Con cuál afirmación se identifica?",
+                "pregunta": "¿Con cuál afirmación se siente más identificado?",
                 "tipo": "dropdown",
                 "opciones": [
                     "Sé con claridad qué quiero",
@@ -330,7 +184,7 @@
             },
             {
                 "id": "f_motivacion",
-                "pregunta": "Nivel de motivación actual:",
+                "pregunta": "Con relación a su nivel de motivación en la busqueda de empleo: ¿Con qué afirmación se identifica más?",
                 "tipo": "dropdown",
                 "opciones": [
                     "Motivado y activo",
@@ -346,12 +200,12 @@
         "preguntas": [
             {
                 "id": "g_internet",
-                "pregunta": "¿Cuenta con internet regularmente para buscar empleo?",
+                "pregunta": "¿Cuenta con internet regularmente para buscar empleo o la realización de tareas laborales en línea?",
                 "tipo": "boolean"
             },
             {
                 "id": "g_tiempo_traslado",
-                "pregunta": "¿Cuánto tiempo le toma trasladarse al trabajo?",
+                "pregunta": "Usualmente, ¿Cuánto tiempo le toma trasladarse desde su lugar de residencia a entrevistas o trabajo?",
                 "tipo": "dropdown",
                 "opciones": [
                     "Menos de 30 min",
@@ -361,27 +215,101 @@
             },
             {
                 "id": "g_falta_recursos",
-                "pregunta": "¿Le han faltado recursos económicos para la búsqueda de empleo?",
+                "pregunta": "¿Le han faltado recursos económicos para realizar acciones relacionadas con su proceso de búsqueda de empleo?",
                 "tipo": "dropdown",
                 "opciones": [
                     "No",
-                    "Sí, pero solucioné",
-                    "Sí, he perdido oportunidades por esto"
+                    "Sí"
                 ]
             },
             {
                 "id": "g_red_apoyo",
-                "pregunta": "Del 0 al 5, ¿qué tan apoyado se siente por familia/amigos?",
-                "tipo": "slider_0_to_5"
-            },
-            {
-                "id": "g_cuidado_personas",
-                "pregunta": "¿Tiene a cargo el cuidado de personas (hijos, mayores)?",
-                "tipo": "boolean"
+                "pregunta": "En una escala de 0 a 5, ¿qué tan apoyado se siente por familiares/amigos?",
+                "tipo": "heatmap_scale_1_to_6",
+                "labels": [
+                    "Nada apoyado",
+                    "Muy apoyado"
+                ]
             },
             {
                 "id": "g_salud_dificultad",
-                "pregunta": "¿Tiene alguna dificultad de salud física/mental que afecte su vida diaria?",
+                "pregunta": "¿Ha experimentado alguna dificultad de salud física, mental o emocional que afecte su vida diaria?",
+                "tipo": "boolean"
+            }
+        ]
+    },
+    {
+        "id": "b",
+        "titulo": "Caracterización Poblacional",
+        "preguntas": [
+            {
+                "id": "b_campesino",
+                "pregunta": "Campesino",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_reciclador",
+                "pregunta": "Reciclador y recicladora de oficio en reconversión laboral",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_vendedor",
+                "pregunta": "Vendedor Informal",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_cuidador",
+                "pregunta": "Personas que realizan trabajo no remunerado de cuidado",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_pospenado",
+                "pregunta": "Pospenado y posegresado",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_reincorporacion",
+                "pregunta": "Persona en proceso de reincorporación, reintegración y/o desmovilizada",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_victima",
+                "pregunta": "Víctima del conflicto armado",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_icbf",
+                "pregunta": "Persona joven de 18 años que está o estuvo en protección del ICBF",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_calle",
+                "pregunta": "Habitante de calle",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_veterano",
+                "pregunta": "Veterano",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_sexual_pago",
+                "pregunta": "Actividades sexuales pagas",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_jefe_hogar",
+                "pregunta": "Jefe/a o cabeza de hogar",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_nini",
+                "pregunta": "Jovenes NINI",
+                "tipo": "boolean"
+            },
+            {
+                "id": "b_certificado_poblacional",
+                "pregunta": "Certificado poblacional",
                 "tipo": "boolean"
             }
         ]

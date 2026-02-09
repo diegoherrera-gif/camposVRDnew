@@ -16,8 +16,9 @@
 
     <header>
         <div class="brand">VRD-APP</div>
-        <div id="voice-status" onclick="app.toggleVoice()">
-            <i class="fas fa-microphone-slash"></i> <span>Activar Voz</span>
+        <div id="user-info" style="display:none; font-size:1rem; font-weight:normal; opacity:0.9;"></div>
+        <div id="voice-status" onclick="app.toggleMic()">
+            <i class="fas fa-microphone"></i> <span>Dí "Sí" para activar</span>
         </div>
     </header>
 
@@ -31,6 +32,46 @@
         </div>
 
         <button class="btn-start" onclick="app.startSession()">Continuar <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Custom Profile Card -->
+    <div id="section-profile" class="glass-card" style="display:none; text-align:left; max-width:800px;">
+        <h2 style="text-align:center;">👤 Tus Datos (Zoho CRM)</h2>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-top:20px; font-size:0.9rem;">
+            <!-- Col 1 -->
+            <div><strong>Tipo Doc:</strong> <span id="p-tipo"></span></div>
+            <div><strong>Documento:</strong> <span id="p-doc"></span></div>
+            <div><strong>Nombres:</strong> <span id="p-nombres"></span></div>
+            <div><strong>1º Apellido:</strong> <span id="p-apell1"></span></div>
+            <div><strong>2º Apellido:</strong> <span id="p-apell2"></span></div>
+            <div><strong>Fecha Nac:</strong> <span id="p-nac"></span></div>
+            <div><strong>Sexo:</strong> <span id="p-sexo"></span></div>
+            <div><strong>Edad:</strong> <span id="p-edad"></span></div>
+            <div><strong>Rango Edad:</strong> <span id="p-rango"></span></div>
+            <div><strong>Email:</strong> <span id="p-email"></span></div>
+            <div><strong>Teléfono:</strong> <span id="p-tel"></span></div>
+            <div><strong>Dirección:</strong> <span id="p-dir"></span></div>
+
+            <!-- Col 2 -->
+            <div><strong>Ciudad:</strong> <span id="p-ciudad"></span></div>
+            <div><strong>Localidad:</strong> <span id="p-localidad"></span></div>
+            <div><strong>Departamento:</strong> <span id="p-depto"></span></div>
+            <div><strong>Etnia:</strong> <span id="p-etnia"></span></div>
+            <div><strong>Sisbén:</strong> <span id="p-sisben"></span></div>
+            <div><strong>Grupo Sisbén:</strong> <span id="p-sisben-g"></span></div>
+            <div><strong>Jefe Hogar:</strong> <span id="p-jefe"></span></div>
+            <div><strong>Discapacidad:</strong> <span id="p-discap"></span></div>
+            <div><strong>LGBTI:</strong> <span id="p-lgbti"></span></div>
+            <div><strong>Víctima Trata:</strong> <span id="p-trata"></span></div>
+            <div><strong>Víctima Violenncia:</strong> <span id="p-violencia"></span></div>
+            <div><strong>Fecha Exp:</strong> <span id="p-exp"></span></div>
+        </div>
+        <div style="margin-top:25px; text-align:center;">
+            <button class="btn-start" onclick="app.confirmProfile()">Sí, soy yo <i class="fas fa-check"></i></button>
+            <br><br>
+            <button style="background:none; border:none; color:gray; cursor:pointer;" onclick="location.reload()">No soy
+                yo</button>
+        </div>
     </div>
 
     <!-- Survey Section -->
@@ -72,7 +113,7 @@
         <button class="btn-nav btn-prev" onclick="location.reload()">Nuevo Usuario</button>
     </div>
 
-    <script src="static/js/app.js?v=voice_update_4"></script>
+    <script src="static/js/app.js?v=voice_update_7"></script>
 </body>
 
 </html>
